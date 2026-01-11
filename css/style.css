@@ -1,0 +1,229 @@
+/* --- 1. CSS VARIABLES & RESET --- */
+:root {
+  --sage-primary: #8da399; /* Warna Utama Sage Green */
+  --sage-dark: #6b8278; /* Versi lebih gelap untuk hover */
+  --sage-light: #e8efec; /* Background input/elemen ringan */
+  --bg-color: #f4f7f6; /* Background default (fallback) */
+  --text-main: #333333; /* Warna teks utama */
+  --text-muted: #666666; /* Warna teks sekunder */
+  --white: #ffffff;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.12);
+  --radius: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- BAGIAN BODY YANG SUDAH DI-UPDATE DENGAN ANIMASI --- */
+body {
+  /* Background "Belahan Warna" (Gradient) */
+  background: linear-gradient(-45deg, #f4f7f6, #d3e0dc, #8da399, #6b8278);
+  background-size: 400% 400%;
+
+  /* Animasi pergerakan selama 15 detik */
+  animation: gradientMove 15s ease infinite;
+
+  /* Layout Flexbox */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  color: var(--text-main);
+}
+
+/* --- KEYFRAMES UNTUK MENGGERAKKAN BACKGROUND --- */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* --- 2. LAYOUT & CARD DESIGN --- */
+.container {
+  width: 100%;
+  max-width: 450px;
+  perspective: 1000px;
+}
+
+.card {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.4s ease;
+}
+
+/* Card Hover Lift Animation */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--sage-dark);
+  font-weight: 700;
+}
+
+.card p.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+/* --- 3. INPUT FORM --- */
+.input-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+input[type="date"] {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 2px solid var(--sage-light);
+  background-color: var(--sage-light);
+  border-radius: 8px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.3s ease;
+  cursor: pointer;
+}
+
+input[type="date"]:focus {
+  border-color: var(--sage-primary);
+  background-color: var(--white);
+}
+
+/* --- 4. BUTTON STYLE --- */
+.btn-calculate {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  background-color: var(--sage-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(141, 163, 153, 0.3);
+}
+
+/* Button Hover Effect */
+.btn-calculate:hover {
+  background-color: var(--sage-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(107, 130, 120, 0.4);
+}
+
+.btn-calculate:active {
+  transform: translateY(1px);
+}
+
+/* --- 5. RESULT & ERROR DISPLAY --- */
+.result-container {
+  margin-top: 2rem;
+  display: none;
+  border-top: 1px solid var(--sage-light);
+  padding-top: 1.5rem;
+}
+
+/* Animation Classes */
+.fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-items {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.result-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.result-box span.number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--sage-dark);
+}
+
+.result-box span.label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 5px;
+}
+
+.error-msg {
+  color: #d9534f;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  display: none;
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* --- 6. RESPONSIVE DESIGN --- */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem;
+  }
+  .card h1 {
+    font-size: 1.5rem;
+  }
+  .result-box span.number {
+    font-size: 1.5rem;
+  }
+}

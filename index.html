@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Age Calculator | Sage Green Style</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Age Calculator</h1>
+        <p class="subtitle">Hitung umurmu secara presisi</p>
+
+        <div class="input-group">
+          <label for="birthdate">Pilih Tanggal Lahir</label>
+          <input type="date" id="birthdate" />
+        </div>
+
+        <button class="btn-calculate" onclick="calculateAge()">
+          Calculate Age
+        </button>
+        <p id="error-message" class="error-msg"></p>
+
+        <div id="result" class="result-container">
+          <div class="result-items">
+            <div class="result-box">
+              <span class="number" id="years">0</span>
+              <span class="label">Tahun</span>
+            </div>
+            <div class="result-box">
+              <span class="number" id="months">0</span>
+              <span class="label">Bulan</span>
+            </div>
+            <div class="result-box">
+              <span class="number" id="days">0</span>
+              <span class="label">Hari</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
